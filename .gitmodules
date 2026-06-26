@@ -1,0 +1,6 @@
+[submodule "evm/tokenized-asset-vault/lib/forge-std"]
+	path = evm/tokenized-asset-vault/lib/forge-std
+	url = https://github.com/foundry-rs/forge-std
+[submodule "evm/tokenized-asset-vault/lib/openzeppelin-contracts"]
+	path = evm/tokenized-asset-vault/lib/openzeppelin-contracts
+	url = https://github.com/OpenZeppelin/openzeppelin-contracts

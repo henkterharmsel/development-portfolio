@@ -1,0 +1,58 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model VaultEventRow {
+  id           String   @id @default(cuid())
+  vault        String
+  kind         String
+  blockNumber  BigInt
+  logIndex     Int
+  txHash       String
+  account      String?
+  assets       String?
+  shares       String?
+  pricePerShare String?
+  createdAt    DateTime @default(now())
+
+  @@unique([vault, blockNumber, logIndex])
+  @@index([vault, blockNumber])
+}
+
+model VaultStateRow {
+  vault             String   @id
+  chainId           Int
+  settlement        String
+  settlementSymbol  String
+  settlementDecimals Int
+  shareSymbol       String
+  shareDecimals     Int
+  pricePerShare     String
+  totalShares       String
+  totalManagedValue String
+  liquidity         String
+  paused            Boolean
+  blockNumber       BigInt
+  updatedAt         DateTime @updatedAt
+}
+
+model PositionRow {
+  vault        String
+  account      String
+  shares       String
+  value        String
+  poolShareBps Int
+  updatedAt    DateTime @updatedAt
+
+  @@id([vault, account])
+}
+
+model SiweNonce {
+  nonce     String   @id
+  expiresAt DateTime
+}

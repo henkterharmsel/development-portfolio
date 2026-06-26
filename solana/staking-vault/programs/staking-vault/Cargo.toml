@@ -1,0 +1,32 @@
+[package]
+name = "staking-vault"
+version = "0.1.0"
+description = "SPL staking vault with time-based reward accrual"
+edition = "2021"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "staking_vault"
+
+[features]
+default = []
+cpi = ["no-entrypoint"]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+idl-build = ["anchor-lang/idl-build", "anchor-spl/idl-build"]
+
+[dependencies]
+anchor-lang = { version = "0.31.1", features = ["init-if-needed"] }
+anchor-spl = "0.31.1"
+
+[dev-dependencies]
+litesvm = "0.7"
+solana-sdk = "2.3"
+spl-token = "7.0"
+
+[lints.rust]
+# Anchor's #[program] macro emits build-profile cfgs (custom-heap, custom-panic,
+# solana) that the compiler does not know about. Framework noise, not ours.
+unexpected_cfgs = "allow"

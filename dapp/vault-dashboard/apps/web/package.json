@@ -1,0 +1,26 @@
+{
+  "name": "@vault/web",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --port 3000",
+    "build": "next build",
+    "start": "next start --port 3000",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@vault/api": "*", "@vault/contracts": "*", "@vault/shared": "*",
+    "@tanstack/react-query": "^5.62.0", "@trpc/client": "^11.0.0", "@trpc/react-query": "^11.0.0",
+    "@rainbow-me/rainbowkit": "^2.2.0", "wagmi": "^2.14.0", "viem": "^2.21.0",
+    "@radix-ui/react-dialog": "^1.1.4", "class-variance-authority": "^0.7.1", "clsx": "^2.1.1",
+    "tailwind-merge": "^3.5.0", "superjson": "^2.2.1",
+    "next": "^15.2.1", "react": "^19.2.0", "react-dom": "^19.2.0", "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0", "@types/react": "^19.0.0", "@types/react-dom": "^19.0.0",
+    "@testing-library/react": "^16.1.0", "@testing-library/jest-dom": "^6.6.3",
+    "jsdom": "^25.0.1", "autoprefixer": "^10.4.20", "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17", "typescript": "^5.7.2", "vitest": "^4.1.8"
+  }
+}

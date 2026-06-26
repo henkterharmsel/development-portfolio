@@ -1,0 +1,43 @@
+# Foundry build artifacts
+**/out/
+**/cache/
+**/broadcast/
+
+# Hardhat / Node build artifacts
+**/node_modules/
+**/artifacts/
+**/typechain/
+**/typechain-types/
+**/coverage/
+**/coverage.json
+**/.openzeppelin/
+
+# Rust / CosmWasm / Solana build artifacts
+**/target/
+
+# Anchor / Solana local state
+**/.anchor/
+**/test-ledger/
+
+# Internal working notes (not for publication)
+.notes/
+
+# Env and secrets
+.env
+.env.*
+!.env.example
+
+# Editor and OS
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# dapp build/runtime
+**/.next/
+**/.turbo/
+**/dist/
+dapp/**/deployments/local.json
+
+# TypeScript incremental build cache
+*.tsbuildinfo

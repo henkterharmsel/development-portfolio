@@ -1,0 +1,3 @@
+@openzeppelin/contracts/=../../../evm/tokenized-asset-vault/lib/openzeppelin-contracts/contracts/
+forge-std/=../../../evm/tokenized-asset-vault/lib/forge-std/src/
+@vault-evm/=../../../evm/tokenized-asset-vault/src/
