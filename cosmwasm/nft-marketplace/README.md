@@ -5,7 +5,7 @@ the contract; the contract holds it, and on sale splits the funds into a royalty
 a platform fee and seller proceeds, then transfers the token to the buyer.
 
 This is a portable, standard-CosmWasm reimplementation of the marketplace pattern
-I built in production on Coreum. The production contracts use Coreum-specific
+I built in production on TX (formerly Coreum). The production contracts use Coreum-specific
 bindings (coreum-wasm-sdk, native assetnft, coreum-test-tube), which only run on
 Coreum. This example uses the standard cw721 interface so it builds, tests and
 reads anywhere. It targets the current crate generation (cosmwasm-std 2.2,

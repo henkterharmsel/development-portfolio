@@ -1,7 +1,7 @@
 # Cross-chain tokens, DEX aggregation and protocol integration
 
 Role: Technical advisor / CTO (part-time) and lead engineer at PSI Tech
-Solutions. Period: Apr 2021 to present.
+Solutions. Period: April 2021 to March 2025.
 
 ## What it is
 
@@ -27,9 +27,9 @@ Problems worth noting:
   reverts rather than fills at a bad price.
 - **Providers fail independently.** External AMMs and APIs time out, return
   garbage, or move price. Routing has to degrade: drop a failing venue, fall back
-  to the next, and reconcile what actually executed against what was quoted. The
-  multi-router fallback in my `liquidation-hub` work (try each V2 router, then a
-  hop path, then Balancer) is the same pattern applied to swaps.
+  to the next, and reconcile what actually executed against what was quoted. A
+  multi-router fallback (try each V2 router, then a hop path, then Balancer) is
+  the same pattern applied to swaps.
 
 ## Multi-chain tokens and bridge flows
 

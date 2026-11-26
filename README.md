@@ -1,13 +1,19 @@
 # development-portfolio
 
-Representative public examples of my smart-contract and protocol work.
+Public evidence for my software engineering work, with a focus on smart
+contracts and the application layer around them.
 
-Most of my production code is private (client and company repositories), so
-this repo exists to show how I actually design, document and test on-chain
-systems without copying that code. The implementations here are inspired by
-patterns I have shipped in production: tokenized assets, lending and
-liquidation, marketplaces, oracle integration, access control and cross-chain
-token flows. They are written to be read, not deployed as-is.
+Most of my production code is private (client and company repositories). This
+repo holds two kinds of material and keeps them apart:
+
+- **Demonstration code** in `evm/`, `cosmwasm/`, `solana/` and `dapp/`. Written
+  for this repo, tested, and not deployed anywhere. The implementations follow
+  patterns I have used in production (tokenized assets, lending and liquidation,
+  marketplaces, oracle integration, access control and cross-chain token flows)
+  without copying that code. They are written to be read, not deployed as-is.
+- **Case studies** in `case-studies/`. Notes on production systems I work or
+  worked on: what the product does, my part in it and the engineering problems
+  worth discussing. They contain no source code or confidential details.
 
 ## For reviewers
 
@@ -22,14 +28,14 @@ If you only have a few minutes, start here:
   [dapp/vault-dashboard](dapp/vault-dashboard/) after the vault. It shows the
   application layer around the contract: wallet connection, SIWE, typed API,
   event indexing, Postgres persistence and clean domain boundaries.
-- Marketplace / NFT / Coreum-CosmWasm roles: read
+- Marketplace / NFT / CosmWasm roles: read
   [cosmwasm/nft-marketplace](cosmwasm/nft-marketplace/) and
   [evm/nft-lazy-mint](evm/nft-lazy-mint/). These map most directly to my
   marketplace and NFT-as-a-service production work.
 - Solana roles: read [solana/staking-vault](solana/staking-vault/) as evidence
   that I understand the Solana account/PDA model and can ramp quickly. My deepest
-  production smart-contract experience is EVM and CosmWasm/Coreum, not years of
-  SVM-only work.
+  production smart-contract experience is EVM and CosmWasm on TX (formerly
+  Coreum), not years of SVM-only work.
 
 The case studies explain the production systems behind the examples. I am happy
 to walk through the design decisions live, including what I would change before a
@@ -38,10 +44,35 @@ real deployment. A more detailed reviewer map is in
 
 ## Who I am
 
-Henk ter Harmsel. Hands-on CTO and senior full-stack blockchain engineer.
-Work history spans EVM/Solidity, CosmWasm/Rust on Coreum, XRPL protocol work
-and Solana. Contact details are in my CV; the case studies below describe the
-production systems these examples are drawn from.
+Henk ter Harmsel, software engineer and founder of [Chaink](https://chaink.it).
+I build web and blockchain products across architecture, backend, frontend,
+integrations and delivery. I am CTO at onXRP GmbH, the company behind Zerps,
+Bidds and Lendore, and I lead development of the CyclingOracle fantasy cycling
+game as a separate client project. Contact details are in my CV.
+
+## Production work
+
+The case studies describe production systems. Their code is private; the
+examples in this repo are separate demonstrations.
+
+| Case study | Product | My role |
+| ---------- | ------- | ------- |
+| [04 Zerps](case-studies/04-zerps.md) | Social trading app on the XRP Ledger (onXRP GmbH) | Lead engineer, since 2026 |
+| [01 Bidds](case-studies/01-bidds-marketplace.md) | NFT marketplace, launchpad and DEX on XRPL, Xahau and TX (onXRP GmbH) | CTO, since 2022 |
+| [02 Lendore](case-studies/02-lendore-lending.md) | Lending, borrowing and perps on TX (onXRP GmbH) | Architecture and development, since 2025 |
+| [05 CyclingOracle](case-studies/05-cyclingoracle.md) | Fantasy cycling game, web and mobile (client project) | Lead developer, since 2026 |
+| [03 PSI Tech Solutions](case-studies/03-cross-chain-token.md) | DEX aggregation, multi-chain tokens, real-estate tokenization (no longer live) | Technical advisor and lead engineer, 2021–2025 |
+
+## Depth of experience
+
+- **Deep, in production:** TypeScript backends and web frontends; XRP Ledger
+  and Xahau integration; smart contracts in Rust/CosmWasm on TX (formerly
+  Coreum) and in Solidity on EVM chains; indexing chain data into queryable
+  stores.
+- **Recent, in production:** React Native/Expo mobile apps (Zerps,
+  CyclingOracle) and dedicated market-data services (Zerps).
+- **Adjacent:** Solana/Anchor. The staking vault in this repo shows the account
+  and PDA model; it is a demonstration, not a production system.
 
 ## Layout
 
@@ -86,7 +117,7 @@ See [evm/README.md](evm/README.md) for the index.
   0.22).
 
 See [cosmwasm/README.md](cosmwasm/README.md) for the index. A standard-CosmWasm
-reimplementation of the Coreum marketplace work behind Bidds.
+reimplementation of the TX (formerly Coreum) marketplace work behind Bidds.
 
 ## Solana examples
 
@@ -111,8 +142,9 @@ as the EVM vault, written against the Solana account model.
 ## Status
 
 This is an active portfolio repo. The EVM, CosmWasm, Solana and dApp modules are
-complete and tested. Items that need confirmation against the real systems are
-marked as placeholders in the case studies rather than guessed.
+complete and tested. The case studies only state what I can back up: user
+numbers only with the period they refer to, and no live/testnet claims beyond
+what the products themselves show.
 
 ## Verification
 

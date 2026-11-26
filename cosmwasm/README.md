@@ -1,6 +1,6 @@
 # CosmWasm examples
 
-Rust/CosmWasm examples representative of the Coreum contract work behind Bidds
+Rust/CosmWasm examples representative of the TX (formerly Coreum) contract work behind Bidds
 and Lendore. One project per folder, each self-contained with its own tests.
 
 | Example                              | What it shows                                                                            |

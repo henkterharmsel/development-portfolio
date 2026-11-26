@@ -1,27 +1,29 @@
-# Lendore: lending, borrowing and perps with a custom liquidation engine
+# Lendore: lending, borrowing and perps on TX
 
-Role: CTO and lead engineer. Built at Bidds, Jan 2022 to present.
+Company: onXRP GmbH. Role: architecture and development; I am the only
+developer on the codebase. Period: 2025 to present. lendore.xyz.
 
 ## What it is
 
-A decentralized lending and borrowing protocol on Coreum, extended with a perps
-product, a custom liquidation engine, oracle integration (Band Protocol) and
-configurable risk parameters. lendore.xyz.
+A lending and borrowing protocol on TX (formerly Coreum), extended with a perps
+product, liquidations, oracle integration (Band Protocol) and configurable risk
+parameters. Users earn yield on deposits or borrow against their assets without
+selling them.
 
-Status: lending and borrowing are live on lendore.xyz. Perps are on testnet.
+## What I built
 
-## What I owned
-
-- Lending and borrowing contracts in Rust/CosmWasm: collateral, debt positions,
-  interest accrual, and the risk parameters that govern them.
-- The liquidation engine: detecting unhealthy positions and unwinding them
-  safely, including the off-chain watcher that triggers on-chain liquidation.
-- Oracle integration with Band Protocol, including the staleness and sanity
-  checks around an external price feed.
-- The perps layer: synthetic positions and funding, as a phase built on top of
-  the lending core.
-- Backend services and the position lifecycle state machine, with automated
-  recovery for stuck or partially-applied state.
+- The contracts in Rust/CosmWasm: credit manager, bank, params, health and
+  swapper contracts (collateral, debt positions, interest accrual and the risk
+  parameters that govern them), plus a separate perps module with synthetic
+  positions, funding and market controls.
+- The liquidation path: an off-chain liquidation bot that watches health
+  factors and triggers on-chain liquidation.
+- Oracle integration with Band Protocol: an oracle updater service, including
+  the staleness and sanity checks around an external price feed.
+- The web app, the backend services and a SubQuery indexer, with the position
+  lifecycle modelled as a state machine and automated recovery for stuck or
+  partially applied state.
+- Operational alerts through Telegram.
 
 ## Engineering problems worth noting
 
@@ -33,8 +35,7 @@ health factors and an on-chain path that recomputes health at execution time and
 refuses to liquidate a position that is actually healthy. The liquidator is
 incentivized by a bonus and bounded by a close factor.
 
-The flash-loan liquidator in my `liquidation-hub` work is the EVM expression of
-the same idea: borrow the debt asset, repay it, seize and swap the collateral,
+A flash-loan liquidator is the EVM expression of the same idea: borrow the debt asset, repay it, seize and swap the collateral,
 return the loan, keep the spread, all atomically. Different chain, same race.
 
 **Oracles are the trust boundary.** A lending protocol is only as safe as its

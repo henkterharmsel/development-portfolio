@@ -39,6 +39,8 @@ Start with:
 - `dapp/vault-dashboard/apps/api/src/`
 - `dapp/vault-dashboard/apps/indexer/src/`
 - `dapp/vault-dashboard/apps/web/`
+- `case-studies/05-cyclingoracle.md` for the production project this layout
+  comes from
 
 What this proves:
 
@@ -78,7 +80,8 @@ Good interview questions:
 
 - Why use escrow custody in the portable CosmWasm example?
 - What are the consequences of reusable lazy-mint vouchers?
-- How do the Coreum production contracts differ from this portable cw721 version?
+- How do the TX (formerly Coreum) production contracts differ from this portable
+  cw721 version?
 
 ## Cross-chain / IBC / protocol integration
 
@@ -87,12 +90,13 @@ Start with:
 - `case-studies/01-bidds-marketplace.md`
 - `case-studies/02-lendore-lending.md`
 - `case-studies/03-cross-chain-token.md`
+- `case-studies/04-zerps.md`
 
 What this proves:
 
 - Experience mapping one product across XRPL protocol objects and
-  Coreum/CosmWasm contracts.
-- IBC and Coreum smart-contract production experience at product level.
+  CosmWasm contracts on TX (formerly Coreum).
+- IBC and TX smart-contract production experience at product level.
 - EVM cross-chain token and bridge-flow design awareness: idempotent source-event
   processing, replay protection and failure handling between non-atomic chain
   legs.
@@ -103,7 +107,7 @@ What it does not try to prove:
 - Deep Solana/SVM production depth.
 - Go backend experience.
 
-For RWAHub-style roles, the existing RWA vault plus the OMNI real-estate case
+For RWA roles, the existing RWA vault plus the OMNI real-estate case
 study is the strongest path. A new cross-chain sample should only be added if the
 role explicitly asks for bridge/token interoperability code, because otherwise it
 can distract from the RWA/security story.
