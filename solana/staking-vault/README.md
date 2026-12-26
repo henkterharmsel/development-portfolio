@@ -2,9 +2,7 @@
 
 An Anchor program that stakes one SPL token and pays rewards in another, accrued
 by time and stake weight. Stakers deposit into a pool, rewards stream at a fixed
-per-second rate split across all stakers, and each staker claims their share. The
-same DeFi primitive as the EVM [tokenized-asset-vault](../../evm/tokenized-asset-vault/),
-written against the Solana account model.
+per-second rate split across all stakers, and each staker claims their share.
 
 This is representative of staking and vault work, not copied production code. It
 is built on Anchor 0.31.1; the program compiles to a real deployable `.so` and is
@@ -64,10 +62,13 @@ set_paused        authority: pause or unpause new stakes
 
 ## Build and test
 
+Run these from this folder. `cargo-build-sbf` comes with the
+[Solana CLI tools](https://docs.anza.xyz/cli/install); the Anchor CLI isn't
+needed for the tests.
+
 ```bash
-anchor build                 # or: cargo-build-sbf  (produces target/deploy/staking_vault.so)
-anchor keys sync             # write the program keypair's id into the source, then rebuild
-cargo test                   # unit tests (reward math) + LiteSVM integration suite
+cargo-build-sbf --manifest-path programs/staking-vault/Cargo.toml   # produces target/deploy/staking_vault.so
+cargo test                                                          # unit tests (reward math) + LiteSVM integration suite
 ```
 
 `cargo test` runs two layers: pure-Rust unit tests of the accrual math, and an
@@ -82,9 +83,10 @@ rebuild after any change to the program. `anchor test` does build-then-test in
 one step; a CI job should run the build before `cargo test` so the suite never
 runs against a stale binary.
 
-The program id is a placeholder keypair; `anchor keys sync` replaces it with a
-locally generated one. The integration tests derive PDAs from the id in source,
-so they stay correct after a sync.
+The program id is a placeholder keypair. To deploy your own copy, `anchor keys
+sync` replaces it with a locally generated one and changes the source, after
+which you have to rebuild. You don't need it to run the tests. They derive PDAs
+from the id in source, so they stay correct after a sync.
 
 ## What I would add for production
 
